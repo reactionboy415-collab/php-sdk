@@ -36,6 +36,19 @@ class ProcessManagerTest extends TestCase
         $this->assertEquals($expectedJson, $this->processManager->getWrittenInput());
     }
 
+    public function testBinaryPathWithSpaces(): void
+    {
+        $config = ['name' => 'test'];
+        $pathWithSpaces = 'tmp/path with spaces/mock-binary';
+        $processManager = new TestableProcessManager($pathWithSpaces);
+        $processManager->setMockOutput("Success");
+
+        $output = $processManager->execute($config, false);
+
+        $this->assertEquals("Success", $output);
+        $this->assertTrue($processManager->wasProcessStarted());
+    }
+
     #[DataProvider('outputProvider')]
     public function testStreamedOutput(string $output, string $error, bool $expectError): void
     {
